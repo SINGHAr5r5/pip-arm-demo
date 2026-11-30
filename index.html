@@ -228,12 +228,12 @@ footer{border-top:1px solid var(--line);margin-top:72px;padding-top:24px}
   <div class="intro">
     <div class="eyebrow">Pip Arm · หุ่นยนต์ตั้งโต๊ะแขนจับจอ</div>
     <h1>จอใหญ่ที่ขยับได้เหมือนมีชีวิต</h1>
-    <p class="lead">แขนแบบขาตั้งจอคอมที่ใช้เซอร์โวจริง 2 ตัว ถือจอสีที่เป็นใบหน้า (เลือกขนาดได้ 2.8–4.3 นิ้ว) หันตามคน ก้มมองมือ เงยหน้าสงสัย ถอยหลบเวลาตกใจ ลองลากหมุนดูทุกมุม แล้วเล่นกับมันได้เลย</p>
+    <p class="lead">แขนแบบขาตั้งจอคอมที่ใช้เซอร์โวจริง 2 ตัว ถือจอสีที่เป็นใบหน้า (เลือกได้ทั้งจอสี่เหลี่ยม 2.8–4.3 นิ้ว และจอกลม 1.28 นิ้ว) หันตามคน ก้มมองมือ เงยหน้าสงสัย ถอยหลบเวลาตกใจ ลองลากหมุนดูทุกมุม แล้วเล่นกับมันได้เลย</p>
   </div>
 
   <div class="facts">
     <div><b>2 แกน</b><span>ฐานหมุน + ไหล่</span></div>
-    <div><b>2.8–4.3"</b><span>จอสีเลือกได้</span></div>
+    <div><b>4 แบบจอ</b><span>2.8–4.3" หรือจอกลม 1.28"</span></div>
     <div><b>8</b><span>สีหน้า</span></div>
     <div><b>เสียบสาย + แบต</b><span>ใช้งานไร้สายได้หลายชั่วโมง</span></div>
     <div><b>ปริ้น 3D</b><span>8 ชิ้น เปลี่ยนสีได้</span></div>
@@ -320,6 +320,7 @@ footer{border-top:1px solid var(--line);margin-top:72px;padding-top:24px}
           <div class="row"><label for="explode">แยกชิ้นส่วน</label><span class="rl" id="exLabel">รวมร่าง</span></div>
           <input type="range" id="explode" min="0" max="100" value="0" aria-label="แยกชิ้นส่วน">
         </div>
+        <div class="row"><span id="lblEars">เพิ่มหูแมวบนหัว</span><button class="tog" id="tEars" aria-pressed="false" aria-labelledby="lblEars"></button></div>
         <div class="row"><span id="lblNight">โหมดกลางคืน (จอสว่างขึ้น)</span><button class="tog" id="tNight" aria-pressed="false" aria-labelledby="lblNight"></button></div>
         <div class="row"><span id="lblAuto">หมุนกล้องอัตโนมัติ</span><button class="tog" id="tAuto" aria-pressed="false" aria-labelledby="lblAuto"></button></div>
       </div>
@@ -330,7 +331,7 @@ footer{border-top:1px solid var(--line);margin-top:72px;padding-top:24px}
     <div class="eyebrow">จุดเด่น</div>
     <h2>ทำไมมันถึงมีชีวิตชีวา</h2>
     <div class="cards">
-      <div class="card"><div class="n">01</div><h3>เลือกขนาดจอได้ 2.8 / 3.5 / 4.3 นิ้ว</h3><p>ตาและหน้ากว้างพอจะแสดงอารมณ์ได้ละเอียด มี 8 สีหน้า แก้มแดง กะพริบตา ตามองตามทิศที่หุ่นหัน และยังเปลี่ยนเป็นหน้าจอนาฬิกา สภาพอากาศ หรือแจ้งเตือนได้</p></div>
+      <div class="card"><div class="n">01</div><h3>เลือกจอได้ 4 แบบ รวมจอกลม</h3><p>ตาและหน้ากว้างพอจะแสดงอารมณ์ได้ละเอียด มี 8 สีหน้า แก้มแดง กะพริบตา ตามองตามทิศที่หุ่นหัน และยังเปลี่ยนเป็นหน้าจอนาฬิกา สภาพอากาศ หรือแจ้งเตือนได้</p></div>
       <div class="card"><div class="n">02</div><h3>แขนคู่ขนาดจริง 2 แกน</h3><p>ฐานหมุนซ้าย–ขวา และไหล่ก้ม–เงย แขนทรงสองข้างจับจอไว้แน่น ใช้เซอร์โวขนาดมาตรฐานที่หาซื้อง่าย จึงทำได้จริง ซ่อมง่าย และเคลื่อนที่นุ่มนวล</p></div>
       <div class="card"><div class="n">03</div><h3>ขยับแบบมีน้ำหนัก</h3><p>มีแรงเด้งนิด ๆ ตอนหยุด เหมือนของมีชีวิต หุ่นเลือกท่าตามเหตุการณ์ ตกใจ ดีใจ เขินเวลาถูกลูบ</p></div>
     </div>
@@ -461,6 +462,7 @@ footer{border-top:1px solid var(--line);margin-top:72px;padding-top:24px}
       <thead><tr><th>ขนาดจอ</th><th>บอร์ดที่ให้จอนี้</th><th class="num">พื้นที่แสดงผล (มม.)</th><th class="num">ขนาดหัว (มม.)</th></tr></thead>
       <tbody>
         <tr><td>2.8 นิ้ว</td><td>ESP32-2432S028 หรือ CYD (ESP32)</td><td class="num">~57×43</td><td class="num">92×70</td></tr>
+        <tr><td>จอกลม 1.28 นิ้ว</td><td>ESP32-S3 1.28" Round Touch (GC9A01 240×240)</td><td class="num">Ø~32</td><td class="num">Ø62 (หูแมวเสริมได้)</td></tr>
         <tr><td>3.5 นิ้ว (แนะนำ)</td><td>Guition JC3248W535 (ESP32-S3)</td><td class="num">~74×50</td><td class="num">108×76</td></tr>
         <tr><td>4.3 นิ้ว</td><td>Waveshare ESP32-P4-WIFI6-Touch-LCD-4.3 (ESP32-P4)</td><td class="num">~95×54</td><td class="num">130×81</td></tr>
       </tbody>
@@ -491,7 +493,8 @@ uniform float uTh;
 uniform vec2 uPan, uPit;       // cos,sin of base pan / head pitch (+ = look up)
 uniform vec3 uWri;
 uniform vec2 uWin, uHd;
-uniform float uFs;       // elbow / wrist positions in the pan frame
+uniform float uFs;
+uniform float uRound, uEars;       // elbow / wrist positions in the pan frame
 uniform float uLift, uE, uBlink;
 uniform int uFace;
 uniform vec2 uLook;
@@ -511,6 +514,28 @@ float sdPlate(vec3 p,float bx,float by,float r,float hz){
 }
 float sdCap(vec3 p, vec3 a, vec3 b, float r){ vec3 pa=p-a, ba=b-a; float h=clamp(dot(pa,ba)/dot(ba,ba),0.0,1.0); return length(pa-ba*h)-r; }
 float shellf(float d,float t){ return max(d,-d-t); }
+
+float sdTri(vec2 p, vec2 p0, vec2 p1, vec2 p2){
+  vec2 e0=p1-p0,e1=p2-p1,e2=p0-p2; vec2 v0=p-p0,v1=p-p1,v2=p-p2;
+  vec2 pq0=v0-e0*clamp(dot(v0,e0)/dot(e0,e0),0.0,1.0);
+  vec2 pq1=v1-e1*clamp(dot(v1,e1)/dot(e1,e1),0.0,1.0);
+  vec2 pq2=v2-e2*clamp(dot(v2,e2)/dot(e2,e2),0.0,1.0);
+  float sg=sign(e0.x*e2.y-e0.y*e2.x);
+  vec2 d=min(min(vec2(dot(pq0,pq0),sg*(v0.x*e0.y-v0.y*e0.x)),vec2(dot(pq1,pq1),sg*(v1.x*e1.y-v1.y*e1.x))),vec2(dot(pq2,pq2),sg*(v2.x*e2.y-v2.y*e2.x)));
+  return -sqrt(d.x)*sign(d.y);
+}
+float hbody(vec3 e){ return uRound>0.5 ? sdRCylY(vec3(e.x,e.z,e.y),uHd.x,14.0,10.0) : sdRBox(e,vec3(uHd.x,uHd.y,14.0),10.0); }
+float hplate(vec3 p,float hz){ return uRound>0.5 ? sdRCylY(vec3(p.x,p.z,p.y),uHd.x-11.0,hz,0.8) : sdPlate(p,uHd.x-11.0,uHd.y-11.0,9.0,hz); }
+float hglass(vec3 p){ return uRound>0.5 ? sdRCylY(vec3(p.x,p.z,p.y),uWin.x,0.9,0.2) : sdBox(p,vec3(uWin.x,uWin.y,0.9)); }
+float hwin(vec3 p){ return uRound>0.5 ? sdRCylY(vec3(p.x,p.z,p.y),uWin.x+0.8,3.0,1.0) : sdRBox(p,vec3(uWin.x+0.8,uWin.y+0.7,3.0),1.0); }
+float hpcb(vec3 p){ return uRound>0.5 ? sdRCylY(vec3(p.x,p.z,p.y),uHd.x-8.0,1.0,0.5) : sdBox(p,vec3(uHd.x-8.0,uHd.y-7.0,1.0)); }
+float earS(vec3 q){
+  vec2 p=vec2(abs(q.x),q.y);
+  float d2=sdTri(p,vec2(6.0,uHd.y-4.0),vec2(uHd.x-5.0,uHd.y-14.0),vec2(uHd.x-5.0,uHd.y+12.0))-1.8;
+  vec2 w=vec2(d2,abs(q.z+1.0)-3.6);
+  return min(max(w.x,w.y),0.0)+length(max(w,0.0))-1.0;
+}
+
 
 vec3 panFrame(vec3 p){ return vec3(uPan.x*p.x-uPan.y*p.z, p.y, uPan.y*p.x+uPan.x*p.z); }
 vec3 headLocal(vec3 p1){
@@ -543,9 +568,10 @@ float armBody(vec3 p, inout int mat){
 float headA(vec3 q, inout int mat){
   float best=1e9;
   float HX=uHd.x, HY=uHd.y, WX=uWin.x, WY=uWin.y;
-  U(sdRBox(q,vec3(HX,HY,14.0),10.0),1)
-  U(sdPlate(q-vec3(0.0,0.0,14.0),HX-11.0,HY-11.0,9.0,0.9),3)
-  U(sdBox(q-vec3(0.0,0.0,14.15),vec3(WX,WY,0.9)),7)
+  U(hbody(q),1)
+  U(hplate(q-vec3(0.0,0.0,14.0),0.9),3)
+  U(hglass(q-vec3(0.0,0.0,14.15)),7)
+  if(uEars>0.5){ U(earS(q),1) }
   float px=abs(q.x);
   U(sdRCylY(vec3(q.y,px-(HX+3.5),q.z+1.0),9.0,3.5,2.0),2)
   U(length(vec3(px-(HX+7.0),q.y,q.z+1.0))-2.6,9)
@@ -561,10 +587,11 @@ float headX(vec3 q, inout int mat){
   float best=1e9; vec3 e; float b;
   float HX=uHd.x, HY=uHd.y, WX=uWin.x, WY=uWin.y;
   float sp=46.0*uE;
-  e=q+vec3(0.0,0.0,sp); b=length(e)-(HX+26.0);
+  e=q+vec3(0.0,0.0,sp); b=length(e)-(HX+34.0);
   if(b>28.0){ best=min(best,b); } else {
-    float h=sdRBox(e,vec3(HX,HY,14.0),10.0);
+    float h=hbody(e);
     U(max(shellf(h,2.4),e.z),1)
+    if(uEars>0.5){ U(earS(e),1) }
     float px=abs(e.x);
     U(sdRCylY(vec3(e.y,px-(HX+3.5),e.z+1.0),9.0,3.5,2.0),2)
     U(length(vec3(px-(HX+7.0),e.y,e.z+1.0))-2.6,9)
@@ -573,17 +600,17 @@ float headX(vec3 q, inout int mat){
   }
   e=q-vec3(0.0,0.0,12.25-10.0*uE); b=length(e)-(HX+8.0);
   if(b>28.0){ best=min(best,b); } else {
-    U(sdBox(e,vec3(HX-8.0,HY-7.0,1.0)),12)
-    U(sdBox(e-vec3(0.0,0.0,1.9),vec3(WX,WY,0.9)),7)
+    U(hpcb(e),12)
+    U(hglass(e-vec3(0.0,0.0,1.9)),7)
     U(sdBox(e-vec3(-(HX-24.0),-(HY-5.5),-1.2),vec3(8.0,1.5,1.5)),11)
   }
   e=q-vec3(0.0,0.0,sp); b=length(e)-(HX+6.0);
   if(b>28.0){ best=min(best,b); } else {
-    float h=sdRBox(e,vec3(HX,HY,14.0),10.0);
+    float h=hbody(e);
     float sh=max(shellf(h,2.4),-e.z);
-    float win=sdRBox(e-vec3(0.0,0.0,13.0),vec3(WX+0.8,WY+0.7,3.0),1.0);
+    float win=hwin(e-vec3(0.0,0.0,13.0));
     U(max(sh,-win),1)
-    U(max(sdPlate(e-vec3(0.0,0.0,14.0),HX-11.0,HY-11.0,9.0,0.9),-win),3)
+    U(max(hplate(e-vec3(0.0,0.0,14.0),0.9),-win),3)
     vec3 cc=e-vec3(0.0,HY-8.0,13.7);
     U(sdRCylY(vec3(cc.x,cc.z,cc.y),3.5,0.8,0.5),11)
     U(sdRCylY(vec3(cc.x,cc.z-0.5,cc.y),2.1,0.6,0.3),12)
@@ -919,14 +946,15 @@ void main(){ gl_Position=vec4(aPos,0.0,1.0); }
   };
   var S={
     az:24, el:10, dist:560, vaz:0, vel:0, auto:false, follow:true,
-    face:0, blink:0, blinkT:2.5, e:0, etarget:0, look:[0,0], palette:0, night:0, nightT:0,
+    ears:false, face:0, blink:0, blinkT:2.5, e:0, etarget:0, look:[0,0], palette:0, night:0, nightT:0,
     q:{pan:0,sh:6}, v:{pan:0,sh:0}, t:{pan:0,sh:6},
     ptr:{x:0,y:0,inside:false}, scn:null, idleT:1.5, dirty:true, manualT:0
   };
   var SCREENS=[
     {n:'3.5 นิ้ว',board:'Guition JC3248W535 (ESP32-S3)',win:[36.7,24.5],note:'พื้นที่จอ ~74×50 มม. หัว 108×76 มม.'},
     {n:'4.3 นิ้ว',board:'Waveshare ESP32-P4-WIFI6-Touch-LCD-4.3 (ESP32-P4)',win:[47.5,27.0],note:'พื้นที่จอ ~95×54 มม. หัว 130×81 มม.'},
-    {n:'2.8 นิ้ว',board:'ESP32-2432S028 หรือ CYD (ESP32)',win:[28.5,21.5],note:'พื้นที่จอ ~57×43 มม. หัว 92×70 มม.'}
+    {n:'2.8 นิ้ว',board:'ESP32-2432S028 หรือ CYD (ESP32)',win:[28.5,21.5],note:'พื้นที่จอ ~57×43 มม. หัว 92×70 มม.'},
+    {n:'จอกลม 1.28 นิ้ว',board:'ESP32-S3 1.28" Round Touch (GC9A01 240×240, WiFi+BLE)',win:[16.2,16.2],hd:[31,31],fs:0.54,round:1,note:'จอกลม Ø~32 มม. หัวกลม Ø62 มม. บอร์ดจอกลมมีชิป ESP32-S3 ติดมากับจอเลย ขนาดเล็กและเบามาก'}
   ];
   S.screen=0;
   window.pip=S;
@@ -949,7 +977,7 @@ void main(){ gl_Position=vec4(aPos,0.0,1.0); }
       var buf=gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER,buf);
       gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
       var loc=gl.getAttribLocation(prog,'aPos'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc,2,gl.FLOAT,false,0,0);
-      ['uRes','uRo','uFw','uRt','uUp','uTh','uPan','uPit','uWri','uWin','uHd','uFs','uLift','uE','uBlink','uFace','uLook','uBody','uAcc','uBgT','uBgB','uNight'].forEach(function(n){U[n]=gl.getUniformLocation(prog,n)});
+      ['uRes','uRo','uFw','uRt','uUp','uTh','uPan','uPit','uWri','uWin','uHd','uFs','uRound','uEars','uLift','uE','uBlink','uFace','uLook','uBody','uAcc','uBgT','uBgB','uNight'].forEach(function(n){U[n]=gl.getUniformLocation(prog,n)});
       ok=true;
     }catch(err){ fail(err.message); }
   }
@@ -1095,7 +1123,7 @@ void main(){ gl_Position=vec4(aPos,0.0,1.0); }
   function setExplode(v){ S.etarget=v; exR.value=String(Math.round(v*100)); exL.textContent=exText(v); S.dirty=true; }
   exR.addEventListener('input',function(){ S.etarget=exR.value/100; S.e=S.etarget; exL.textContent=exText(S.e); S.dirty=true; });
   function tog(id,key,cb){ var b=$(id); b.addEventListener('click',function(){ S[key]=!S[key]; b.setAttribute('aria-pressed',String(S[key])); if(cb) cb(); S.dirty=true; }); }
-  tog('tFollow','follow'); tog('tAuto','auto');
+  tog('tFollow','follow'); tog('tAuto','auto'); tog('tEars','ears');
   tog('tNight','nightT',function(){ S.nightT=S.nightT?1:0; document.body.classList.toggle('dark',!!S.nightT); });
   if(reduce){ S.follow=false; $('tFollow').setAttribute('aria-pressed','false'); }
   var tabs=[].slice.call(document.querySelectorAll('#tabs .tab'));
@@ -1205,7 +1233,7 @@ void main(){ gl_Position=vec4(aPos,0.0,1.0); }
     gl.uniform2f(U.uPan,Math.cos(S.q.pan*D2R),Math.sin(S.q.pan*D2R));
     gl.uniform2f(U.uPit,Math.cos(k.pit),Math.sin(k.pit));
     gl.uniform3fv(U.uWri,k.W);
-    var sc=SCREENS[S.screen]; gl.uniform2f(U.uWin,sc.win[0],sc.win[1]); gl.uniform2f(U.uHd,sc.win[0]+17.3,sc.win[1]+13.5); gl.uniform1f(U.uFs,sc.win[1]/24.5); gl.uniform1f(U.uLift,k.lift);
+    var sc=SCREENS[S.screen]; gl.uniform2f(U.uWin,sc.win[0],sc.win[1]); var hd=sc.hd||[sc.win[0]+17.3,sc.win[1]+13.5]; gl.uniform2f(U.uHd,hd[0],hd[1]); gl.uniform1f(U.uFs,sc.fs||sc.win[1]/24.5); gl.uniform1f(U.uRound,sc.round?1:0); gl.uniform1f(U.uEars,S.ears?1:0); gl.uniform1f(U.uLift,k.lift);
     gl.uniform1f(U.uE,ease(S.e)); gl.uniform1f(U.uBlink,S.blink); gl.uniform1i(U.uFace,S.face);
     gl.uniform2f(U.uLook,S.look[0],S.look[1]);
     gl.uniform3fv(U.uBody,pal.body); gl.uniform3fv(U.uAcc,pal.acc);
@@ -1223,7 +1251,7 @@ void main(){ gl_Position=vec4(aPos,0.0,1.0); }
 <script>
 (function(){
   var $=function(i){return document.getElementById(i)};
-  var BOARDS=[{n:'จอ 3.5" · ESP32-S3',w:1.5},{n:'จอ 4.3" · ESP32-P4',w:2.6},{n:'จอ 2.8" · ESP32 (CYD)',w:1.1}];
+  var BOARDS=[{n:'จอ 3.5" · ESP32-S3',w:1.5},{n:'จอ 4.3" · ESP32-P4',w:2.6},{n:'จอ 2.8" · ESP32 (CYD)',w:1.1},{n:'จอกลม 1.28" · ESP32-S3',w:0.7}];
   var BATS=[{n:'2×18650 3000 mAh',wh:22.2},{n:'2×18650 3500 mAh',wh:25.9},{n:'เสียบสายอย่างเดียว',wh:0}];
   var MODES=[
     {n:'ตั้งโต๊ะเฉย ๆ',d:'จอติด แขนค้างท่า',s:1.8,x:0},
