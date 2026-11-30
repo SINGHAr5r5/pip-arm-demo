@@ -180,6 +180,39 @@ footer{border-top:1px solid var(--line);margin-top:72px;padding-top:24px}
 .calc h3{font-size:15px;margin-bottom:4px}
 .calc .chips{margin-top:6px}
 .results b{font-family:var(--display)}
+/* ---- mobile polish ---- */
+@media (max-width:860px){
+  nav.top{display:flex;order:3;flex:0 0 100%;gap:8px;overflow-x:auto;white-space:nowrap;scrollbar-width:none;padding:2px 0 0;-webkit-overflow-scrolling:touch}
+  nav.top::-webkit-scrollbar{display:none}
+  nav.top a{flex:0 0 auto;padding:6px 14px;border-radius:99px;background:rgba(255,255,255,.7);border:1px solid var(--line);font-size:13px;text-decoration:none;color:var(--ink)}
+  body.dark nav.top a{background:#171e28}
+  header.top{flex-wrap:wrap;gap:8px 12px;padding:10px 16px;margin:0 -16px}
+  .facts>*:last-child:nth-child(odd){grid-column:1/-1}
+  .viewer{aspect-ratio:1/1.05;border-radius:18px}
+  .chip{min-height:40px}
+  .diagram{overflow-x:auto;-webkit-overflow-scrolling:touch}
+  .diagram svg{min-width:620px}
+  .diagram::after{content:"เลื่อนดูภาพได้";display:block;text-align:center;font-size:12px;color:var(--muted);padding-top:6px}
+}
+@media (max-width:640px){
+  body{font-size:16px}
+  .wrap,main{padding-left:16px;padding-right:16px}
+  h1{font-size:clamp(30px,9vw,40px);line-height:1.2}
+  .mocks{gap:10px 10px}
+  .mock{aspect-ratio:auto;min-height:104px;margin-bottom:58px;padding:10px 8px}
+  .mock b{font-size:26px}
+  .mock span{bottom:auto;top:calc(100% + 10px)}
+  .tbl{background:transparent;padding:0;overflow:visible}
+  .tbl table{min-width:0}
+  .tbl table,.tbl thead,.tbl tbody,.tbl tr,.tbl td,.tbl th{display:block;width:100%;box-sizing:border-box}
+  .tbl thead{display:none}
+  .tbl tr{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:10px 14px;margin:0 0 10px;box-shadow:0 8px 20px -18px rgba(23,32,43,.4)}
+  .tbl td,.tbl th[scope=row]{display:flex;justify-content:space-between;gap:14px;border:0;padding:5px 0;text-align:right;font-size:14.5px;line-height:1.5}
+  .tbl td::before{content:attr(data-label);flex:0 0 34%;max-width:40%;text-align:left;color:var(--muted);font-size:13px}
+  .tbl td:first-child{font-weight:600;font-size:15.5px;text-align:left;display:block;padding-bottom:6px;border-bottom:1px dashed var(--line);margin-bottom:4px}
+  .tbl td:first-child::before{display:none}
+  .tbl td[data-label=""]::before{display:none}
+}
 
 </style>
 </head>
@@ -1224,6 +1257,21 @@ void main(){ gl_Position=vec4(aPos,0.0,1.0); }
     $('pout').innerHTML=out;
   }
   render();
+})();
+
+</script>
+<script>
+(function(){
+function lab(){
+  document.querySelectorAll('.tbl table').forEach(function(t){
+    var hs=[].map.call(t.querySelectorAll('thead th, tr:first-child th'),function(h){return h.textContent.trim()});
+    if(!hs.length)return;
+    t.querySelectorAll('tbody tr, tr').forEach(function(r){
+      [].forEach.call(r.children,function(c,i){ if(c.tagName==='TD'&&!c.hasAttribute('data-label')) c.setAttribute('data-label',hs[i]||''); });
+    });
+  });
+}
+lab(); window.addEventListener('load',function(){lab();setTimeout(lab,600)});
 })();
 
 </script>
