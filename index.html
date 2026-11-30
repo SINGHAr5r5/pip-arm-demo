@@ -326,7 +326,7 @@ footer{border-top:1px solid var(--line);margin-top:72px;padding-top:24px}
           <input type="range" id="explode" min="0" max="100" value="0" aria-label="แยกชิ้นส่วน">
         </div>
         <div class="row"><span id="lblSph">หัวทรงกลมตัดซีก (ใช้กับจอกลม)</span><button class="tog" id="tSph" aria-pressed="false" aria-labelledby="lblSph"></button></div>
-        <div class="row"><span id="lblEars">เพิ่มหูแมวบนหัว</span><button class="tog" id="tEars" aria-pressed="false" aria-labelledby="lblEars"></button></div>
+        <div class="group"><h3>ทรงหูแมว (ใช้กับแบบหุ่นไหนก็ได้)</h3><div class="chips" id="earS"></div></div>
         <div class="row"><span id="lblNight">โหมดกลางคืน (จอสว่างขึ้น)</span><button class="tog" id="tNight" aria-pressed="false" aria-labelledby="lblNight"></button></div>
         <div class="row"><span id="lblAuto">หมุนกล้องอัตโนมัติ</span><button class="tog" id="tAuto" aria-pressed="false" aria-labelledby="lblAuto"></button></div>
       </div>
@@ -446,7 +446,7 @@ footer{border-top:1px solid var(--line);margin-top:72px;padding-top:24px}
     <h2>รุ่นหัวแมว ข้อเดียว เล็กและเรียบง่าย</h2>
     <p class="lead">ถ้าไม่ต้องการแขน มีรุ่นที่หัวตั้งบนฐานโดยตรง ใช้เซอร์โวตัวเดียวหันซ้าย–ขวา ตัวเล็ก ประหยัด และน่ารักแบบสัตว์เลี้ยงบนโต๊ะ มีหลายแบบให้เลือกดูที่ปุ่ม เลือกแบบหุ่น ในตัวดูโมเดล รวมถึง <b>ลูกบอลจอกลม</b> ที่ออกแบบตามรูปตัวอย่าง (ลูกบอลขาวมีขอบสีเน้นรอบตัว ตัดหน้าเรียบฝังจอกลมเต็มหน้า วางบนฐานจานแบนที่มีแผ่นลำโพงและแถบไฟเรืองแสงรอบฐาน) และอีกสามแบบนี้: <b>หัวแมวฐานกลม</b> (ฐานมีแบตและลำโพง), <b>หัวกลมตัดซีก</b> (ทรงกลมตัดหน้าเรียบแล้วฝังจอกลมลงไป) และ <b>หัวแมวแบบในคลิป</b> ที่หัวเหลี่ยมมน ทั้งสองแบบหลังมีแค่หัวกับจอกลม ตั้งบนเสากลมและฐานบล็อกเรียบ ๆ</p>
     <div class="cards">
-      <div class="card"><div class="n">หัว</div><h3>ทรงแมว มีหู</h3><p>หัวกลมมีหูแมวสองข้าง ใบหน้าบนจอกลมหรือจอสี่เหลี่ยมก็ได้ (โมเดลเริ่มที่จอกลม 1.28 นิ้ว) ปิดหูออกได้ถ้าอยากได้หัวเรียบ</p></div>
+      <div class="card"><div class="n">หัว</div><h3>ทรงแมว มีหู</h3><p>หัวกลมมีหูแมวสองข้าง ใบหน้าบนจอกลมหรือจอสี่เหลี่ยมก็ได้ (โมเดลเริ่มที่จอกลม 1.28 นิ้ว) เลือกทรงหูได้ 6 แบบ (แหลม มน สูง พับเล็ก กลมแบบหมี และหูใหญ่) หรือไม่ใส่หูก็ได้</p></div>
       <div class="card"><div class="n">สัมผัส</div><h3>แผ่นสัมผัสบนหัว</h3><p>ลูบหรือแตะบนหัวระหว่างหูทั้งสองข้าง หุ่นจะทำตาหวานและเอียงรับ แบบในคลิปเป็นช่องเปิดบนหัวเห็นโมดูลสัมผัสสีน้ำเงินด้านใน ส่วนแบบฐานกลมเป็นแผ่นเรียบใต้ผิวหัว</p></div>
       <div class="card"><div class="n">กล้อง</div><h3>กล้องเหนือจอ</h3><p>เลนส์อยู่กลางหน้าเหนือจอ มองคนข้างหน้าได้ตรงตา หุ่นหันตามคนด้วยแกนเดียว แบบในคลิปมีหลอดอินฟราเรดสองข้างหัวช่วยจับว่ามีคนเข้าใกล้</p></div>
     </div>
@@ -551,13 +551,41 @@ float hglass(vec3 p){ return uRound>0.5 ? sdRCylY(vec3(p.x,p.z,p.y),uWin.x,0.9,0
 float hwin(vec3 p){ return uRound>0.5 ? sdRCylY(vec3(p.x,p.z,p.y),uWin.x+0.8,3.0,1.0) : sdRBox(p,vec3(uWin.x+0.8,uWin.y+0.7,3.0),1.0); }
 float hpcb(vec3 p){ return uRound>0.5 ? sdRCylY(vec3(p.x,p.z,p.y),uHd.x-8.0,1.0,0.5) : sdBox(p,vec3(uHd.x-8.0,uHd.y-7.0,1.0)); }
 float pocketS(vec3 q){ return (uCat>1.5&&uCat<2.5)? sdBox(q-vec3(0.0,uHd.y,-1.0),vec3(9.8,3.2,7.2)) : 1e5; }
+// ear styles: 1 pointed, 2 rounded, 3 tall, 4 small folded, 5 round (bear), 6 big wide
+void earTri(int es, out vec2 a, out vec2 b, out vec2 c, out float r, out float tz){
+  float HX=uHd.x, HY=uHd.y; r=1.8; tz=3.6;
+  if(es==2){ a=vec2(9.0,HY-6.0); b=vec2(HX-8.0,HY-14.0); c=vec2(HX-8.0,HY+8.0); r=3.6; }
+  else if(es==3){ a=vec2(10.0,HY-4.0); b=vec2(HX-8.0,HY-12.0); c=vec2(HX-12.0,HY+22.0); r=1.6; tz=3.2; }
+  else if(es==4){ a=vec2(7.0,HY-3.0); b=vec2(HX-2.0,HY-13.0); c=vec2(HX+1.0,HY+3.0); r=1.8; tz=2.6; }
+  else if(es==6){ a=vec2(3.0,HY-6.0); b=vec2(HX-2.0,HY-17.0); c=vec2(HX+3.0,HY+14.0); r=2.0; tz=4.2; }
+  else { a=vec2(6.0,HY-4.0); b=vec2(HX-5.0,HY-14.0); c=vec2(HX-5.0,HY+12.0); }
+}
 float earS(vec3 q){
+  int es=int(uEars+0.5);
   vec2 p=vec2(abs(q.x),q.y);
-  float d2=sdTri(p,vec2(6.0,uHd.y-4.0),vec2(uHd.x-5.0,uHd.y-14.0),vec2(uHd.x-5.0,uHd.y+12.0))-1.8;
-  vec2 w=vec2(d2,abs(q.z+1.0)-3.6);
+  if(es==5){
+    vec3 v=vec3(p.x-(uHd.x-9.0),q.z+1.0,p.y-(uHd.y-3.0));
+    return sdRCylY(v,9.2,3.6,1.6);
+  }
+  vec2 a,b,c; float r,tz; earTri(es,a,b,c,r,tz);
+  float d2=sdTri(p,a,b,c)-r;
+  vec2 w=vec2(d2,abs(q.z+1.0)-tz);
   return min(max(w.x,w.y),0.0)+length(max(w,0.0))-1.0;
 }
-
+float earInS(vec3 q){
+  int es=int(uEars+0.5);
+  vec2 p=vec2(abs(q.x),q.y);
+  if(es==5){
+    vec3 v=vec3(p.x-(uHd.x-9.0),q.z-2.6,p.y-(uHd.y-3.0));
+    return sdRCylY(v,5.2,0.8,0.5);
+  }
+  vec2 a,b,c; float r,tz; earTri(es,a,b,c,r,tz);
+  vec2 m=(a+b+c)/3.0; float k=0.52;
+  a=m+(a-m)*k; b=m+(b-m)*k; c=m+(c-m)*k;
+  float d2=sdTri(p,a,b,c)-1.0;
+  vec2 w=vec2(d2,abs(q.z-(tz-1.0)-0.2)-0.8);
+  return min(max(w.x,w.y),0.0)+length(max(w,0.0))-0.4;
+}
 
 vec3 panFrame(vec3 p){ return vec3(uPan.x*p.x-uPan.y*p.z, p.y, uPan.y*p.x+uPan.x*p.z); }
 vec3 headLocal(vec3 p1){
@@ -643,7 +671,7 @@ float headA(vec3 q, inout int mat){
   U(max(hbody(q),-pocketS(q)),1)
   U(hplate(q-vec3(0.0,0.0,14.0),0.9),3)
   U(hglass(q-vec3(0.0,0.0,14.15)),7)
-  if(uEars>0.5){ U(earS(q),1) }
+  if(uEars>0.5){ U(earS(q),1) U(earInS(q),2) }
   float px=abs(q.x);
   if(uCat<0.5){
     U(sdRCylY(vec3(q.y,px-(HX+3.5),q.z+1.0),9.0,3.5,2.0),2)
@@ -674,7 +702,7 @@ float headX(vec3 q, inout int mat){
   if(b>28.0){ best=min(best,b); } else {
     float h=hbody(e);
     U(max(max(shellf(h,2.4),e.z),-pocketS(e)),1)
-    if(uEars>0.5){ U(earS(e),1) }
+    if(uEars>0.5){ U(earS(e),1) U(earInS(e),2) }
     float px=abs(e.x);
     if(uCat<0.5){
       U(sdRCylY(vec3(e.y,px-(HX+3.5),e.z+1.0),9.0,3.5,2.0),2)
@@ -1074,7 +1102,7 @@ void main(){ gl_Position=vec4(aPos,0.0,1.0); }
   };
   var S={
     az:24, el:10, dist:560, vaz:0, vel:0, auto:false, follow:true,
-    ears:false, sph:false, cat:0, face:0, blink:0, blinkT:2.5, e:0, etarget:0, look:[0,0], palette:0, night:0, nightT:0,
+    ears:0, sph:false, cat:0, face:0, blink:0, blinkT:2.5, e:0, etarget:0, look:[0,0], palette:0, night:0, nightT:0,
     q:{pan:0,sh:6}, v:{pan:0,sh:0}, t:{pan:0,sh:6},
     ptr:{x:0,y:0,inside:false}, scn:null, idleT:1.5, dirty:true, manualT:0
   };
@@ -1236,6 +1264,14 @@ void main(){ gl_Position=vec4(aPos,0.0,1.0); }
     scr.appendChild(b);
   });
   scrText();
+
+  var EARS=['ไม่มีหู','หูแหลม','หูมน','หูสูง','หูพับเล็ก','หูกลม (หมี)','หูใหญ่'];
+  var earBox=$('earS');
+  function setEarChips(){ [].forEach.call(earBox.children,function(x,j){x.setAttribute('aria-pressed',String(j===S.ears))}); }
+  EARS.forEach(function(n,i){
+    var b=document.createElement('button'); b.className='chip'; b.type='button'; b.setAttribute('aria-pressed',String(i===S.ears)); b.textContent=n;
+    b.addEventListener('click',function(){ S.ears=i; setEarChips(); S.dirty=true; }); earBox.appendChild(b);
+  });
   var DESIGNS=[
     {n:'แขนจับจอ (2 แกน)',note:'ฐานหมุน + ไหล่เงย–ก้ม จอติดปลายแขนเหมือนขาตั้งจอคอม',cat:false},
     {n:'หัวแมวฐานกลม (1 แกน)',note:'หัวกลมมีหูแมวตั้งบนฐานกลมที่มีแบตและลำโพง หันซ้าย–ขวาแกนเดียว มีแผ่นสัมผัสบนหัวและกล้องที่หน้า',cat:1},
@@ -1249,9 +1285,9 @@ void main(){ gl_Position=vec4(aPos,0.0,1.0); }
     [].forEach.call(dsg.children,function(x,j){x.setAttribute('aria-pressed',String(j===i))});
     dsgInfo.textContent=DESIGNS[i].note;
     S.sph=!!DESIGNS[i].sph; document.body.classList.toggle('tilt',!!DESIGNS[i].tilt);
-    if(S.cat){ S.screen=3; S.ears=!DESIGNS[i].noears; } else { S.ears=false; }
+    if(S.cat){ S.screen=3; S.ears=DESIGNS[i].noears?0:1; } else { S.ears=0; }
+    setEarChips();
     $('tSph').setAttribute('aria-pressed',String(S.sph));
-    $('tEars').setAttribute('aria-pressed',String(S.ears));
     [].forEach.call(scr.children,function(x,j){x.setAttribute('aria-pressed',String(j===S.screen))}); scrText();
     S.t.sh=6; S.q.sh=6; S.dirty=true;
   }
@@ -1278,7 +1314,7 @@ void main(){ gl_Position=vec4(aPos,0.0,1.0); }
   function setExplode(v){ S.etarget=v; exR.value=String(Math.round(v*100)); exL.textContent=exText(v); S.dirty=true; }
   exR.addEventListener('input',function(){ S.etarget=exR.value/100; S.e=S.etarget; exL.textContent=exText(S.e); S.dirty=true; });
   function tog(id,key,cb){ var b=$(id); b.addEventListener('click',function(){ S[key]=!S[key]; b.setAttribute('aria-pressed',String(S[key])); if(cb) cb(); S.dirty=true; }); }
-  tog('tFollow','follow'); tog('tAuto','auto'); tog('tEars','ears'); tog('tSph','sph',function(){ if(S.sph&&!SCREENS[S.screen].round){ S.screen=3; [].forEach.call(scr.children,function(x,j){x.setAttribute('aria-pressed',String(j===3))}); scrText(); } });
+  tog('tFollow','follow'); tog('tAuto','auto'); tog('tSph','sph',function(){ if(S.sph&&!SCREENS[S.screen].round){ S.screen=3; [].forEach.call(scr.children,function(x,j){x.setAttribute('aria-pressed',String(j===3))}); scrText(); } });
   tog('tNight','nightT',function(){ S.nightT=S.nightT?1:0; document.body.classList.toggle('dark',!!S.nightT); });
   if(reduce){ S.follow=false; $('tFollow').setAttribute('aria-pressed','false'); }
   var tabs=[].slice.call(document.querySelectorAll('#tabs .tab'));
@@ -1388,7 +1424,7 @@ void main(){ gl_Position=vec4(aPos,0.0,1.0); }
     gl.uniform2f(U.uPan,Math.cos(S.q.pan*D2R),Math.sin(S.q.pan*D2R));
     gl.uniform2f(U.uPit,Math.cos(k.pit),Math.sin(k.pit));
     gl.uniform3fv(U.uWri,k.W);
-    var sc=SCREENS[S.screen]; var wn=(S.cat===3)?[21.5,21.5]:sc.win; gl.uniform2f(U.uWin,wn[0],wn[1]); var hd=sc.hd||[sc.win[0]+17.3,sc.win[1]+13.5]; if(S.cat===3) hd=[28,28]; gl.uniform2f(U.uHd,hd[0]+(S.cat===2&&sc.round?2:0),hd[1]); gl.uniform1f(U.uFs,(S.cat===3)?0.72:(sc.fs||sc.win[1]/24.5)); gl.uniform1f(U.uRound,sc.round?1:0); gl.uniform1f(U.uEars,S.ears?1:0); gl.uniform1f(U.uCat,S.cat||0); gl.uniform1f(U.uSph,(S.sph&&sc.round)?1:0); gl.uniform1f(U.uLift,k.lift);
+    var sc=SCREENS[S.screen]; var wn=(S.cat===3)?[21.5,21.5]:sc.win; gl.uniform2f(U.uWin,wn[0],wn[1]); var hd=sc.hd||[sc.win[0]+17.3,sc.win[1]+13.5]; if(S.cat===3) hd=[28,28]; gl.uniform2f(U.uHd,hd[0]+(S.cat===2&&sc.round?2:0),hd[1]); gl.uniform1f(U.uFs,(S.cat===3)?0.72:(sc.fs||sc.win[1]/24.5)); gl.uniform1f(U.uRound,sc.round?1:0); gl.uniform1f(U.uEars,S.ears||0); gl.uniform1f(U.uCat,S.cat||0); gl.uniform1f(U.uSph,(S.sph&&sc.round)?1:0); gl.uniform1f(U.uLift,k.lift);
     gl.uniform1f(U.uE,ease(S.e)); gl.uniform1f(U.uBlink,S.blink); gl.uniform1i(U.uFace,S.face);
     gl.uniform2f(U.uLook,S.look[0],S.look[1]);
     gl.uniform3fv(U.uBody,pal.body); gl.uniform3fv(U.uAcc,pal.acc);
