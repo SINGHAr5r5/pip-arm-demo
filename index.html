@@ -444,7 +444,7 @@ footer{border-top:1px solid var(--line);margin-top:72px;padding-top:24px}
   <section class="s" id="cat">
     <div class="eyebrow">อีกแบบ</div>
     <h2>รุ่นหัวแมว ข้อเดียว เล็กและเรียบง่าย</h2>
-    <p class="lead">ถ้าไม่ต้องการแขน มีรุ่นที่หัวตั้งบนฐานโดยตรง ใช้เซอร์โวตัวเดียวหันซ้าย–ขวา ตัวเล็ก ประหยัด และน่ารักแบบสัตว์เลี้ยงบนโต๊ะ มีหลายแบบให้เลือกดูที่ปุ่ม เลือกแบบหุ่น ในตัวดูโมเดล รวมถึง <b>ลูกบอลจอกลม</b> ที่ออกแบบตามรูปตัวอย่าง (ลูกบอลขาวมีร่องรอบตัว ตัดหน้าเรียบฝังจอกลม วางบนฐานจานแบนที่มีแผ่นลำโพง และมีแผ่นข้างเรืองแสงสองข้าง) และอีกสามแบบนี้: <b>หัวแมวฐานกลม</b> (ฐานมีแบตและลำโพง), <b>หัวกลมตัดซีก</b> (ทรงกลมตัดหน้าเรียบแล้วฝังจอกลมลงไป) และ <b>หัวแมวแบบในคลิป</b> ที่หัวเหลี่ยมมน ทั้งสองแบบหลังมีแค่หัวกับจอกลม ตั้งบนเสากลมและฐานบล็อกเรียบ ๆ</p>
+    <p class="lead">ถ้าไม่ต้องการแขน มีรุ่นที่หัวตั้งบนฐานโดยตรง ใช้เซอร์โวตัวเดียวหันซ้าย–ขวา ตัวเล็ก ประหยัด และน่ารักแบบสัตว์เลี้ยงบนโต๊ะ มีหลายแบบให้เลือกดูที่ปุ่ม เลือกแบบหุ่น ในตัวดูโมเดล รวมถึง <b>ลูกบอลจอกลม</b> ที่ออกแบบตามรูปตัวอย่าง (ลูกบอลขาวมีขอบสีเน้นรอบตัว ตัดหน้าเรียบฝังจอกลมเต็มหน้า วางบนฐานจานแบนที่มีแผ่นลำโพงและแถบไฟเรืองแสงรอบฐาน) และอีกสามแบบนี้: <b>หัวแมวฐานกลม</b> (ฐานมีแบตและลำโพง), <b>หัวกลมตัดซีก</b> (ทรงกลมตัดหน้าเรียบแล้วฝังจอกลมลงไป) และ <b>หัวแมวแบบในคลิป</b> ที่หัวเหลี่ยมมน ทั้งสองแบบหลังมีแค่หัวกับจอกลม ตั้งบนเสากลมและฐานบล็อกเรียบ ๆ</p>
     <div class="cards">
       <div class="card"><div class="n">หัว</div><h3>ทรงแมว มีหู</h3><p>หัวกลมมีหูแมวสองข้าง ใบหน้าบนจอกลมหรือจอสี่เหลี่ยมก็ได้ (โมเดลเริ่มที่จอกลม 1.28 นิ้ว) ปิดหูออกได้ถ้าอยากได้หัวเรียบ</p></div>
       <div class="card"><div class="n">สัมผัส</div><h3>แผ่นสัมผัสบนหัว</h3><p>ลูบหรือแตะบนหัวระหว่างหูทั้งสองข้าง หุ่นจะทำตาหวานและเอียงรับ แบบในคลิปเป็นช่องเปิดบนหัวเห็นโมดูลสัมผัสสีน้ำเงินด้านใน ส่วนแบบฐานกลมเป็นแผ่นเรียบใต้ผิวหัว</p></div>
@@ -544,9 +544,9 @@ float sdTri(vec2 p, vec2 p0, vec2 p1, vec2 p2){
   return -sqrt(d.x)*sign(d.y);
 }
 float smx(float a,float b,float k){ float h=max(k-abs(a-b),0.0); return max(a,b)+h*h*0.25/k; }
-float lensY(){ return uSph>0.5 ? uHd.y-7.0 : ((uCat>1.5)?uHd.y-5.0:uHd.y-8.0); }
+float lensY(){ if(uCat>2.5) return uHd.y-10.0; return uSph>0.5 ? uHd.y-7.0 : ((uCat>1.5)?uHd.y-5.0:uHd.y-8.0); }
 float hbody(vec3 e){ if(uSph>0.5) return smx(length(e)-uHd.x,e.z-14.0,1.6); return (uRound>0.5&&uCat<1.5) ? sdRCylY(vec3(e.x,e.z,e.y),uHd.x,14.0,10.0) : sdRBox(e,vec3(uHd.x,uHd.y,14.0),10.0); }
-float hplate(vec3 p,float hz){ if(uSph>0.5) return sdRCylY(vec3(p.x,p.z,p.y),uWin.x+3.4,hz,0.8); return uRound>0.5 ? sdRCylY(vec3(p.x,p.z,p.y),(uCat>1.5?uHd.y-9.0:uHd.x-11.0),hz,0.8) : sdPlate(p,uHd.x-11.0,uHd.y-11.0,9.0,hz); }
+float hplate(vec3 p,float hz){ if(uSph>0.5&&uCat>2.5) return 1e5; if(uSph>0.5) return sdRCylY(vec3(p.x,p.z,p.y),uWin.x+3.4,hz,0.8); return uRound>0.5 ? sdRCylY(vec3(p.x,p.z,p.y),(uCat>1.5?uHd.y-9.0:uHd.x-11.0),hz,0.8) : sdPlate(p,uHd.x-11.0,uHd.y-11.0,9.0,hz); }
 float hglass(vec3 p){ return uRound>0.5 ? sdRCylY(vec3(p.x,p.z,p.y),uWin.x,0.9,0.2) : sdBox(p,vec3(uWin.x,uWin.y,0.9)); }
 float hwin(vec3 p){ return uRound>0.5 ? sdRCylY(vec3(p.x,p.z,p.y),uWin.x+0.8,3.0,1.0) : sdRBox(p,vec3(uWin.x+0.8,uWin.y+0.7,3.0),1.0); }
 float hpcb(vec3 p){ return uRound>0.5 ? sdRCylY(vec3(p.x,p.z,p.y),uHd.x-8.0,1.0,0.5) : sdBox(p,vec3(uHd.x-8.0,uHd.y-7.0,1.0)); }
@@ -585,6 +585,9 @@ float discA(vec3 p, inout int mat){
   float best=1e9;
   U(sdRCylY(p-vec3(0.0,8.0,0.0),46.0,8.0,3.0),1)
   U(sdRBox(p-vec3(0.0,16.0,33.0),vec3(17.0,0.7,9.5),3.0),15)
+  { float cl=clamp(floor(p.x/5.0+0.5),-2.0,2.0); U(sdBox(vec3(p.x-cl*5.0,p.y-16.5,p.z-33.0),vec3(0.8,0.25,5.5)),11) }
+  U(max(abs(length(p.xz)-46.1)-0.45,abs(p.y-9.0)-0.5),16)
+  U(max(abs(length(p.xz)-39.0)-0.5,abs(p.y-16.0)-0.35),2)
   vec3 r=p-vec3(0.0,8.0,-46.0);
   U(sdBox(r,vec3(5.0,2.2,1.0)),11)
   return best;
@@ -610,13 +613,8 @@ float discX(vec3 p, inout int mat){
 }
 float orbNeck(vec3 p, inout int mat){
   float best=1e9;
-  float Cy=47.0;
-  U(sdRCylY(p-vec3(0.0,20.0,0.0),23.0,4.5,1.5),1)
-  U(sdRCylY(p-vec3(0.0,24.2,0.0),22.0,0.7,0.3),11)
-  vec3 v=vec3(p.y-Cy,abs(p.x)-36.0,p.z);
-  U(sdRCylY(v,19.0,3.2,2.0),1)
-  U(max(sdRCylY(vec3(v.x,v.y-3.2,v.z),19.4,0.7,0.2),-sdRCylY(vec3(v.x,v.y-3.2,v.z),17.4,2.0,0.0)),16)
-  U(sdRBox(vec3(abs(p.x)-36.0,p.y-27.5,p.z),vec3(3.2,11.5,7.0),1.5),1)
+  U(sdRCylY(p-vec3(0.0,20.0,0.0),24.0,4.5,2.0),1)
+  U(sdRCylY(p-vec3(0.0,24.3,0.0),22.4,0.55,0.25),2)
   return best;
 }
 float armBody(vec3 p, inout int mat){
@@ -659,12 +657,12 @@ float headA(vec3 q, inout int mat){
     U(sdRCylY(vec3(q.y-4.0,px-(HX+0.8),q.z-1.0),2.7,2.4,1.0),8)
     U(sdRCylY(vec3(q.y+4.5,px-(HX+0.8),q.z-1.0),2.7,2.4,1.0),11)
   } else {
-    U(max(abs(length(q)-HX-0.15)-0.7,abs(q.z+8.0)-0.55),11)
+    U(max(abs(length(q)-HX-0.15)-0.7,abs(q.z+8.0)-0.6),2)
   }
   vec3 cc=q-vec3(0.0,lensY(),13.7);
-  U(sdRCylY(vec3(cc.x,cc.z,cc.y),(uCat>2.5)?1.9:3.5,0.8,0.5),11)
-  U(sdRCylY(vec3(cc.x,cc.z-0.5,cc.y),(uCat>2.5)?1.1:2.1,0.6,0.3),12)
-  U(length(vec3(cc.x-((uCat>2.5)?4.4:7.5),cc.y,cc.z-0.3))-0.9,9)
+  U(sdRCylY(vec3(cc.x,cc.z,cc.y),(uCat>2.5)?1.4:3.5,0.8,0.5),11)
+  U(sdRCylY(vec3(cc.x,cc.z-0.5,cc.y),(uCat>2.5)?0.8:2.1,0.6,0.3),12)
+  U(length(vec3(cc.x-((uCat>2.5)?3.4:7.5),cc.y,cc.z-0.3))-0.9,9)
   return best;
 }
 
@@ -689,7 +687,7 @@ float headX(vec3 q, inout int mat){
       U(sdRCylY(vec3(e.y-4.0,px-(HX+0.8),e.z-1.0),2.7,2.4,1.0),8)
       U(sdRCylY(vec3(e.y+4.5,px-(HX+0.8),e.z-1.0),2.7,2.4,1.0),11)
     } else {
-      U(max(abs(length(e)-HX-0.15)-0.7,abs(e.z+8.0)-0.55),11)
+      U(max(abs(length(e)-HX-0.15)-0.7,abs(e.z+8.0)-0.6),2)
     }
     U(sdBox(e-vec3(0.0,HY-3.0,-3.0),vec3(9.5,0.4,7.5)),5)
   }
@@ -707,9 +705,9 @@ float headX(vec3 q, inout int mat){
     U(max(sh,-win),1)
     U(max(hplate(e-vec3(0.0,0.0,14.0),0.9),-win),3)
     vec3 cc=e-vec3(0.0,lensY(),13.7);
-    U(sdRCylY(vec3(cc.x,cc.z,cc.y),(uCat>2.5)?1.9:3.5,0.8,0.5),11)
-    U(sdRCylY(vec3(cc.x,cc.z-0.5,cc.y),(uCat>2.5)?1.1:2.1,0.6,0.3),12)
-    U(length(vec3(cc.x-((uCat>2.5)?4.4:7.5),cc.y,cc.z-0.3))-0.9,9)
+    U(sdRCylY(vec3(cc.x,cc.z,cc.y),(uCat>2.5)?1.4:3.5,0.8,0.5),11)
+    U(sdRCylY(vec3(cc.x,cc.z-0.5,cc.y),(uCat>2.5)?0.8:2.1,0.6,0.3),12)
+    U(length(vec3(cc.x-((uCat>2.5)?3.4:7.5),cc.y,cc.z-0.3))-0.9,9)
   }
   return best;
 }
@@ -965,7 +963,7 @@ vec3 shadeRobot(vec3 ro, vec3 rd, float t, int mat){
   else if(mat==3){ alb=vec3(0.012,0.014,0.02); ks=0.6; shin=90.0; refl=0.30; }
   else if(mat==5){ alb=vec3(0.05,0.42,0.28); ks=0.4; shin=60.0; refl=0.08; }
   else if(mat==6){ alb=vec3(0.10,0.25,0.70); ks=0.3; shin=50.0; refl=0.06; }
-  else if(mat==7){ alb=vec3(0.004,0.008,0.016); ks=0.7; shin=120.0; refl=0.35; }
+  else if(mat==7){ alb=vec3(0.004,0.008,0.016); ks=0.7; shin=120.0; refl=(uCat>2.5)?0.14:0.35; }
   else if(mat==8){ alb=vec3(0.80,0.82,0.85); ks=0.8; shin=80.0; refl=0.35; }
   else if(mat==9){ alb=vec3(0.30,0.02,0.02); ks=0.9; shin=120.0; refl=0.35; }
   else if(mat==11){ alb=vec3(0.03,0.03,0.035); ks=0.3; shin=40.0; refl=0.05; }
@@ -1242,7 +1240,7 @@ void main(){ gl_Position=vec4(aPos,0.0,1.0); }
     {n:'แขนจับจอ (2 แกน)',note:'ฐานหมุน + ไหล่เงย–ก้ม จอติดปลายแขนเหมือนขาตั้งจอคอม',cat:false},
     {n:'หัวแมวฐานกลม (1 แกน)',note:'หัวกลมมีหูแมวตั้งบนฐานกลมที่มีแบตและลำโพง หันซ้าย–ขวาแกนเดียว มีแผ่นสัมผัสบนหัวและกล้องที่หน้า',cat:1},
     {n:'หัวกลมตัดซีก (1 แกน)',note:'หัวเป็นทรงกลมที่ตัดเฉียงด้านหน้าออกเป็นหน้าเรียบ แล้วฝังจอกลมลงในหน้าตัดนั้น มีหูแมว ช่องสัมผัสบนหัว กล้อง และหลอดอินฟราเรดสองข้าง ตั้งบนเสากลมและฐานบล็อก',cat:2,sph:true},
-    {n:'ลูกบอลจอกลม (แบบในรูปตัวอย่าง)',note:'ลูกบอลสีขาวมีร่องรอบตัว ตัดหน้าเรียบฝังจอกลม วางในถาดบนฐานจานแบน มีแผ่นลำโพงหน้าฐานและแผ่นข้างเรืองแสงสองข้าง เอียงเงย–ก้มได้ และหมุนซ้าย–ขวา (2 แกน)',cat:3,sph:true,noears:true,tilt:true},
+    {n:'ลูกบอลจอกลม (แบบในรูปตัวอย่าง)',note:'ลูกบอลสีขาวมีขอบสีเน้นรอบตัว ตัดหน้าเรียบฝังกระจกดำและจอกลมเต็มหน้า วางในถาดบนฐานจานแบนที่มีแผ่นลำโพงและแถบไฟเรืองแสงรอบฐาน เอียงเงย–ก้มได้ และหมุนซ้าย–ขวา (2 แกน)',cat:3,sph:true,noears:true,tilt:true},
     {n:'หัวแมวแบบในคลิป (1 แกน)',note:'แบบเดียวกับรูปที่ส่งมา มีแค่หัวกับจอกลม หัวทรงเหลี่ยมมนมีหูแมว ช่องเซนเซอร์สัมผัสบนหัว หลอดอินฟราเรดสองข้าง ตั้งบนเสากลมและฐานบล็อก',cat:2}
   ];
   var dsg=$('dsgs'), dsgInfo=$('dsgInfo');
@@ -1390,7 +1388,7 @@ void main(){ gl_Position=vec4(aPos,0.0,1.0); }
     gl.uniform2f(U.uPan,Math.cos(S.q.pan*D2R),Math.sin(S.q.pan*D2R));
     gl.uniform2f(U.uPit,Math.cos(k.pit),Math.sin(k.pit));
     gl.uniform3fv(U.uWri,k.W);
-    var sc=SCREENS[S.screen]; gl.uniform2f(U.uWin,sc.win[0],sc.win[1]); var hd=sc.hd||[sc.win[0]+17.3,sc.win[1]+13.5]; if(S.cat===3) hd=[28,28]; gl.uniform2f(U.uHd,hd[0]+(S.cat===2&&sc.round?2:0),hd[1]); gl.uniform1f(U.uFs,sc.fs||sc.win[1]/24.5); gl.uniform1f(U.uRound,sc.round?1:0); gl.uniform1f(U.uEars,S.ears?1:0); gl.uniform1f(U.uCat,S.cat||0); gl.uniform1f(U.uSph,(S.sph&&sc.round)?1:0); gl.uniform1f(U.uLift,k.lift);
+    var sc=SCREENS[S.screen]; var wn=(S.cat===3)?[21.5,21.5]:sc.win; gl.uniform2f(U.uWin,wn[0],wn[1]); var hd=sc.hd||[sc.win[0]+17.3,sc.win[1]+13.5]; if(S.cat===3) hd=[28,28]; gl.uniform2f(U.uHd,hd[0]+(S.cat===2&&sc.round?2:0),hd[1]); gl.uniform1f(U.uFs,(S.cat===3)?0.72:(sc.fs||sc.win[1]/24.5)); gl.uniform1f(U.uRound,sc.round?1:0); gl.uniform1f(U.uEars,S.ears?1:0); gl.uniform1f(U.uCat,S.cat||0); gl.uniform1f(U.uSph,(S.sph&&sc.round)?1:0); gl.uniform1f(U.uLift,k.lift);
     gl.uniform1f(U.uE,ease(S.e)); gl.uniform1f(U.uBlink,S.blink); gl.uniform1i(U.uFace,S.face);
     gl.uniform2f(U.uLook,S.look[0],S.look[1]);
     gl.uniform3fv(U.uBody,pal.body); gl.uniform3fv(U.uAcc,pal.acc);
